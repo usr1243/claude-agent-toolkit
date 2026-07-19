@@ -1,0 +1,13 @@
+{
+  "name": "Deep Debug",
+  "slug": "deep-debug",
+  "type": "skill",
+  "description": "Token-effizienter Multi-Agenten-Debugger — findet Bugs durch strukturierte Phasen",
+  "trigger": "/deep-debug",
+  "topics": [
+    "bugs", "errors", "typescript", "javascript", "python", "async",
+    "null-checks", "state", "logic", "performance"
+  ],
+  "created": "2026-05-30",
+  "last_updated": "2026-05-30"
+}

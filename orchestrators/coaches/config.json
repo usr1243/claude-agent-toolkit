@@ -1,0 +1,14 @@
+{
+  "name": "Coaches",
+  "slug": "coaches",
+  "type": "orchestrator",
+  "description": "Spawns Hamza, Marcus und Nero parallel — 3 unabhängige Perspektiven auf eine Frage",
+  "trigger": "/coaches",
+  "agents": ["hamza", "marcus", "nero"],
+  "topics": [
+    "self-improvement", "discipline", "business", "mindset", "dating",
+    "productivity", "masculinity", "motivation", "habits", "goals"
+  ],
+  "created": "2026-05-30",
+  "last_updated": "2026-05-30"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Agent Generator",
+  "slug": "agent-generator",
+  "type": "skill",
+  "description": "Scaffoldet neue wissensbasierte KI-Experten-Agenten aus einem Skelett (Obsidian-Vault + Sub-Agent + Hooks + AGENT_LOOKUP). Name rein, fertiger Agent raus.",
+  "trigger": "/agent-generator",
+  "skeleton": "~/.claude/skills/agent-generator/skeleton/",
+  "knowledge_paths": ["books (PDF)", "youtube (Scraping)", "research (.md mit Recherche-Prompt-Generator)"],
+  "topics": [
+    "agent bauen", "experten-agent", "wissens-agent", "skelett",
+    "obsidian-vault", "sub-agent", "agent_lookup", "scaffolding",
+    "knowledge-base", "research-prompt"
+  ],
+  "created": "2026-06-07",
+  "last_updated": "2026-06-07"
+}

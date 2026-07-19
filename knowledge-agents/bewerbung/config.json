@@ -1,0 +1,17 @@
+{
+  "name": "Bewerbung",
+  "slug": "bewerbung",
+  "type": "skill",
+  "description": "Schweizer Bewerbungs-Assistent: Jobsuche, maßgeschneiderte CV + Anschreiben (DE/EN), persistentes Profil, Bewerbungs-Tracker.",
+  "trigger": "/bewerbung",
+  "markt": "Schweiz",
+  "sprachen": ["Deutsch", "Englisch"],
+  "datenablage": "Claude-Brain/agents (skills)/bewerbung/profil/",
+  "topics": [
+    "bewerbung", "jobsuche", "stelle", "cv", "lebenslauf",
+    "anschreiben", "motivationsschreiben", "jobs.ch", "schweiz",
+    "resume", "cover letter"
+  ],
+  "created": "2026-06-07",
+  "last_updated": "2026-06-07"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Prompt Improver",
+  "slug": "prompt-improver",
+  "type": "skill",
+  "description": "Verbessert Prompts in 6 Dimensionen, kalibriert auf das aktive Claude-Modell (Sonnet 5 / Opus 4.8 / Fable 5) — gibt Score + verbesserter Prompt zurück, führt ihn NICHT aus",
+  "trigger": "/prompt-improver",
+  "topics": [
+    "prompt", "instructions", "context", "clarity", "structure", "output-format"
+  ],
+  "created": "2026-05-30",
+  "last_updated": "2026-05-30"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Security Audit",
+  "slug": "security-audit",
+  "type": "skill",
+  "description": "LLM-Red-Team & Security-Audit des AI-Agenten-Setups — priorisierter Härtungsplan, read-only, nichts ohne Bestätigung",
+  "trigger": "/security-audit",
+  "topics": [
+    "prompt-injection", "secret-exfiltration", "tool-misuse", "supply-chain",
+    "permissions", "mcp-security", "settings.local.json", "guardrails",
+    "red-team", "hardening", "credentials", "tokens"
+  ],
+  "created": "2026-06-01",
+  "last_updated": "2026-06-03"
+}
