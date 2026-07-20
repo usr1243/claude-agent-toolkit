@@ -1,109 +1,92 @@
 # 🤖 Claude Agent Toolkit
 
-**Eine Sammlung selbstgebauter KI-Agenten & Skills für Claude Code — inklusive mehrschichtiger Orchestrierung, bei der ein Agent weitere Sub-Agenten parallel steuert.**
-_A collection of self-built AI agents & skills for Claude Code — including multi-layer orchestration where one agent coordinates a swarm of sub-agents in parallel._
+**Fünf selbstgebaute KI-Agenten für Claude Code — jeder hier im Detail erklärt: was er macht und wie er aufgebaut ist. Vom mehrschichtigen Orchestrator bis zum sandboxed Security-Scanner.**
+_Five self-built AI agents for Claude Code — each explained in detail here: what it does and how it's built. From multi-layer orchestrators to a sandboxed security scanner._
 
 ![Multi-Agent Orchestration](assets/cover.svg)
 
----
+> ℹ️ **Kuratierte Fassung:** Gezeigt werden Aufbau und Logik der Agenten. Die gesammelten **Wissensbasen** (z. B. Fachinhalte) und **private Daten** sind bewusst nicht enthalten. / **Curated version:** architecture and logic are shown; the collected knowledge bases and private data are deliberately excluded.
 
-## 🇩🇪 Worum geht's?
-
-Das sind **10 KI-Agenten**, die ich für [Claude Code](https://claude.com/claude-code) gebaut habe — vom einfachen Text-Skill bis zu **mehrschichtigen Systemen, in denen ein Orchestrator-Agent mehrere spezialisierte Sub-Agenten gleichzeitig loslässt** und deren Ergebnisse zusammenführt.
-
-Das Spannende ist die **Architektur**: Statt einem einzigen Agenten, der alles versucht, koordiniert ein Orchestrator ein Team von Spezialisten, die parallel und token-effizient arbeiten. Genau dieses Muster zeige ich hier.
-
-> ℹ️ Dies ist die **kuratierte, veröffentlichbare Fassung**: Die eigentlichen Wissensbasen mancher Agenten (z. B. gesammelte Fachinhalte) und private Daten sind bewusst **nicht** enthalten — gezeigt wird die Architektur und Logik, nicht das proprietäre Wissen.
-
-## 🇬🇧 What is this?
-
-These are **10 AI agents** I built for [Claude Code](https://claude.com/claude-code) — from a simple text skill to **multi-layer systems where an orchestrator agent fans out to several specialised sub-agents at once** and merges their results.
-
-The interesting part is the **architecture**: instead of one agent trying to do everything, an orchestrator coordinates a team of specialists working in parallel and token-efficiently. That pattern is what this repo showcases.
-
-> ℹ️ This is the **curated, publishable version**: the actual knowledge bases of some agents and any private data are deliberately **excluded** — what's shown is the architecture and logic, not the proprietary knowledge.
+Jeder Agent besteht aus vier schlanken Bausteinen / each agent is made of four lean building blocks:
+`config.json` (Metadaten & Trigger) · `expert.md` (Rolle, Prinzipien, Methode) · `AGENT_LOOKUP.md` (Karte „Frage → Wissensdatei" für token-effizientes Laden) · `SKILL.md` (die ausführbare Logik).
 
 ---
 
-## 🧠 Das Kernmuster: mehrschichtige Orchestrierung / The core pattern: multi-layer orchestration
+## 1. `coaches` — Orchestrator mit parallelen Sub-Agenten
 
-### 1) `coaches` — Orchestrator mit parallelen Sub-Agenten
+**Was er macht:** Ein Befehl (`/coaches`) beantwortet eine Frage aus **drei Experten-Perspektiven gleichzeitig**.
+**Wie er aufgebaut ist:** Der Orchestrator startet über das Agent-Tool **drei Sub-Agenten in einer einzigen Nachricht — also echt parallel**. Jeder Coach ist an ein eigenes Wissensverzeichnis gebunden und liest über seine `AGENT_LOOKUP.md` **nur die 2–3 relevanten Dateien** zur Frage (nicht die ganze Wissensbasis → spart Tokens, hält Antworten fokussiert). Jeder Coach hat eine harte Regel: **nur aus dem eigenen Wissen antworten, nichts erfinden.** Am Ende führt der Orchestrator die drei Antworten zusammen.
 
-Ein Befehl (`/coaches`) startet **drei Spezial-Agenten gleichzeitig**. Jeder beantwortet dieselbe Frage unabhängig — und jeder lädt dabei **nur** sein eigenes Wissen (nicht alles), was Tokens spart und die Antworten fokussiert hält.
-_One command spawns three specialist agents in parallel. Each answers independently and loads only its own knowledge, saving tokens and keeping answers focused._
+_One command answers a question from three expert perspectives at once. The orchestrator spawns three sub-agents in a single message (truly parallel); each reads only the 2–3 relevant knowledge files via its lookup map, answers strictly from its own knowledge, and the orchestrator merges the results._
 
 ```mermaid
 flowchart TD
-    U["User: /coaches Frage"] --> O["Orchestrator-Agent"]
-    O -->|parallel| H["Sub-Agent: Hamza<br/>(Disziplin/Fitness)"]
-    O -->|parallel| M["Sub-Agent: Marcus<br/>(Business/Sales)"]
-    O -->|parallel| N["Sub-Agent: Nero<br/>(Mindset)"]
-    H --> HK["liest NUR eigene<br/>Wissensbasis"]
-    M --> MK["liest NUR eigene<br/>Wissensbasis"]
-    N --> NK["liest NUR eigene<br/>Wissensbasis"]
-    HK --> R["3 unabhängige Perspektiven<br/>zusammengeführt"]
-    MK --> R
-    NK --> R
+    U["/coaches Frage"] --> O["Orchestrator"]
+    O -->|parallel| A["Coach A"]
+    O -->|parallel| B["Coach B"]
+    O -->|parallel| C["Coach C"]
+    A --> AK["liest NUR eigene<br/>Wissensdateien"]
+    B --> BK["liest NUR eigene<br/>Wissensdateien"]
+    C --> CK["liest NUR eigene<br/>Wissensdateien"]
+    AK --> R["3 Perspektiven zusammengeführt"]
+    BK --> R
+    CK --> R
 ```
 
-### 2) `deep-debug` — Fan-out über 5 Phasen
+## 2. `deep-debug` — Fehlersuche als Schwarm (5 Phasen)
 
-Ein noch stärkeres Beispiel: Fehlersuche als Schwarm. Erst kartografiert **ein** Agent den Code, dann analysiert ein **Schwarm** parallel je einen Aspekt, dann behebt ein **zweiter Schwarm** die Bugs (ein Agent pro Bug). Jeder Agent liest nur die für ihn relevanten Zeilen — maximale Parallelität, minimale Tokens.
-_An even stronger example: debugging as a swarm. One agent maps the code, a swarm analyses one aspect each in parallel, then a second swarm fixes the bugs (one agent per bug). Each agent reads only its relevant lines._
+**Was er macht:** Findet und behebt Bugs in einem Projekt — token-effizient über einen ganzen Schwarm von Agenten statt eines einzelnen.
+**Wie er aufgebaut ist — 5 Phasen:**
+1. **Kartograph** (1 Agent) erstellt eine *Code-Map*: markiert pro Datei exakte Zeilenbereiche nach Kategorie (async, null-risk, state, logic, input, ui).
+2. **Analyse-Schwarm** (bis zu 5 Agenten **parallel**): `code-logic`, `data-flow`, `edge-cases`, `ui-visual`, `test-runner`. Jeder liest **nur seine gemappten Zeilen** (via `sed`), nie ganze Dateien.
+3. **Report:** alle Funde dedupliziert und nach Schwere sortiert (Crash > falsches Verhalten > Edge-Case > visuell).
+4. **Fix-Schwarm:** **ein Agent pro Bug, alle parallel** — jeder behebt genau einen Bug, minimaler Eingriff.
+5. **Verifikation:** erneuter Scan der geänderten Stellen — behoben? neue Bugs eingeführt?
+
+_Finds and fixes bugs via a swarm: a cartographer maps the code, a parallel analysis swarm inspects one aspect each (reading only its mapped lines), a deduped report is produced, then a fix swarm repairs the bugs one agent per bug, followed by a verification pass._
 
 ```mermaid
 flowchart TD
-    U["Bug-Report"] --> P1["Phase 1 · Kartograph-Agent<br/>erstellt Code-Map"]
+    U["Bug-Report"] --> P1["Phase 1 · Kartograph<br/>Code-Map"]
     P1 --> P2["Phase 2 · Analyse-Schwarm (parallel)"]
     P2 --> A1["code-logic"]
     P2 --> A2["data-flow"]
     P2 --> A3["edge-cases"]
     P2 --> A4["ui-visual"]
     P2 --> A5["test-runner"]
-    A1 --> RPT["Phase 3 · Bug-Report<br/>dedupliziert & sortiert"]
+    A1 --> RPT["Phase 3 · Report<br/>dedupliziert & sortiert"]
     A2 --> RPT
     A3 --> RPT
     A4 --> RPT
     A5 --> RPT
-    RPT --> P4["Phase 4 · Fix-Schwarm<br/>1 Agent pro Bug (parallel)"]
+    RPT --> P4["Phase 4 · Fix-Schwarm<br/>1 Agent pro Bug"]
     P4 --> V["Phase 5 · Verifikation"]
 ```
 
-Die vollständige Logik steht in [`orchestrators/deep-debug/SKILL.md`](orchestrators/deep-debug/SKILL.md) und [`orchestrators/coaches/SKILL.md`](orchestrators/coaches/SKILL.md).
+## 3. `bewerbung` — Schweizer Job- & Bewerbungs-Assistent
 
----
+**Was er macht:** Deckt den **kompletten Bewerbungs-Workflow** ab — Profil erfassen → Stellen suchen → begründet vorschlagen → recherchieren → maßgeschneiderten CV + Anschreiben erstellen → Bewerbungen tracken.
+**Wie er aufgebaut ist:**
+- **Persistentes Profil:** wird einmal per strukturiertem Interview (Kontakt, Werdegang, Skills, **Stärken-Beweise**, ehrlich benannte Schwächen mit Gegenargument, **Schreibstil-Probe**) erfasst und wiederverwendet.
+- **Live-Jobsuche** über angebundene Tools (JobSpy für LinkedIn/Indeed/Glassdoor, TheirStack für 207 Mio. Stellen), inkl. geführtem MCP-Setup und regionalen Quellen (CH/DACH, EU, USA mit Visa-Sponsoring-Filter).
+- **Recherche vor dem Schreiben:** Branchenstandard + Firma + Inserat-Keywords, optional tiefe Perplexity-Recherche (immer erst mit Kosten-Hinweis).
+- **Region-spezifische Dokumente:** CH-CV, US-Style-Resume, Europass … je nach Zielland; **verkettet andere Skills** (`mein-schreibstil` für die persönliche Stimme, `humanizer` gegen KI-Sprache, `docx` für Word-Export).
+- **Leitplanken:** Wahrheitspflicht (nichts erfinden), Datenschutz (Profil bleibt lokal), kein Auto-Absenden.
 
-## 📂 Die 10 Agenten / The 10 agents
+_Covers the entire job-application workflow for the Swiss market: a persistent profile captured once, live job search via connected tools, pre-writing research, region-specific CV + cover letter (chaining other skills for personal voice, de-AI-ing and Word export), plus application tracking — with strict truthfulness and no auto-sending._
 
-### Orchestrators (mehrschichtig / multi-layer)
-| Agent | Was er macht / What it does |
-|---|---|
-| [`coaches`](orchestrators/coaches) | Startet 3 Wissens-Coaches parallel, sammelt 3 Perspektiven / spawns 3 knowledge coaches in parallel |
-| [`deep-debug`](orchestrators/deep-debug) | 5-Phasen-Fehlersuche mit Analyse- & Fix-Schwarm / 5-phase debugging with analysis & fix swarms |
+> Dieser Agent wurde als eigenständiger Skill auch an einen Nutzer verkauft. / This agent was also sold as a standalone skill.
 
-### Knowledge-Agenten (Lookup-Muster / lookup pattern)
-| Agent | Was er macht / What it does |
-|---|---|
-| [`seo`](knowledge-agents/seo) | SEO-Spezialist; lädt via `AGENT_LOOKUP.md` nur die relevanten Wissensdateien / SEO specialist with targeted knowledge lookup |
-| [`debug-agent`](knowledge-agents/debug-agent) | Backend-/Systems-Wissen (TCP, I/O, Transaktionen), destilliert in `PRINCIPLES.md` / distilled systems knowledge |
-| [`bewerbung`](knowledge-agents/bewerbung) | Schweizer Bewerbungs-Assistent: Job-Suche → Match → CV + Anschreiben / Swiss job-application assistant |
+## 4. `prompt-improver` — verbessert Prompts, kalibriert aufs Modell
 
-### Utility-Skills
-| Agent | Was er macht / What it does |
-|---|---|
-| [`agent-generator`](utility-skills/agent-generator) | Meta-Skill: baut neue Wissens-Agenten (die „Agenten-Fabrik") / meta-skill that builds new agents |
-| [`prompt-improver`](utility-skills/prompt-improver) | Verbessert Prompts in 6 Dimensionen, kalibriert aufs Modell / improves prompts across 6 dimensions |
-| [`humanizer`](utility-skills/humanizer) | Entfernt typische KI-Schreibmuster aus Texten / removes AI writing patterns |
-| [`security-audit`](utility-skills/security-audit) | Read-only Red-Team-Audit des KI-Setups (Prompt Injection, Secret-Leaks) / read-only red-team audit |
+**Was er macht:** Nimmt einen rohen Prompt und gibt eine **optimierte Version** zurück (führt sie nicht aus).
+**Wie er aufgebaut ist — als Orchestrator mit Weichen:**
+1. **Typ-Erkennung:** Ist es ein **Video-KI-Prompt** (Veo, Sora, Kling …)? → delegiert an den spezialisierten `video-prompt`-Skill.
+2. **Modell-Erkennung:** erkennt das aktive Claude-Modell (Sonnet 5 / Opus 4.8 / Fable 5) und lädt dessen Profil.
+3. **Kosten-Gate (nur bei Fable):** prüft anhand von 4 Kriterien, ob die teure Modell-Klasse überhaupt gerechtfertigt ist — sonst empfiehlt er ein günstigeres Modell und stoppt.
+4. **Unknowns-Reflexion:** findet blinde Flecken (was ist unentschieden? was wird stillschweigend vorausgesetzt?) und stellt gezielte Rückfragen.
+5. **Verbesserung** in 6 Dimensionen (Kontext, Ton, Hintergrund, Struktur, Beispiele, Output-Format) — **kalibriert auf das erkannte Modell**.
 
----
-
-## 🗂️ Aufbau eines Agenten / Anatomy of an agent
-Jeder Agent folgt demselben schlanken Muster / each agent follows the same lean pattern:
-- **`config.json`** — Metadaten & Trigger / metadata & triggers
-- **`expert.md`** — Rolle, Prinzipien, Vorgehen / role, principles, method
-- **`AGENT_LOOKUP.md`** — Karte „welche Frage → welche Wissensdatei" (token-effizientes Laden) / a map from question → knowledge file (token-efficient loading)
-- **`SKILL.md`** — die ausführbare Logik / the executable logic
+_Takes a raw prompt and returns an optimised version (without running it): it routes video prompts to a specialised skill, detects the active Claude model, applies a cost gate for the expensive tier, surfaces blind spots, then improves the prompt across 6 dimensions calibrated to that model._
 
 ## Tech
-`Claude Code` · `Claude Agent SDK` · `Multi-Agent Orchestration` · `Anthropic API`
