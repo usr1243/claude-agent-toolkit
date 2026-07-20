@@ -3,6 +3,8 @@
 **Eine Sammlung selbstgebauter KI-Agenten & Skills für Claude Code — inklusive mehrschichtiger Orchestrierung, bei der ein Agent weitere Sub-Agenten parallel steuert.**
 _A collection of self-built AI agents & skills for Claude Code — including multi-layer orchestration where one agent coordinates a swarm of sub-agents in parallel._
 
+![Multi-Agent Orchestration](assets/cover.svg)
+
 ---
 
 ## 🇩🇪 Worum geht's?
