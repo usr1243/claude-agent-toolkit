@@ -100,16 +100,16 @@ _A persistent profile captured once, live job search via connected tools, pre-wr
 **Das Problem:** Damit eine KI wirklich gute Ergebnisse liefert, muss man ihr genau sagen, was man will — Kontext, Ziel, Ton, Format. Das klingt einfach, ist es aber nicht: Es gibt inzwischen einen eigenen Beruf dafür („Prompt Engineer"), und was gut funktioniert, hängt sogar vom KI-Modell ab — dasselbe Modell in einer neuen Version will oft anders angesprochen werden. Die meisten Leute schreiben eine vage Zeile hin, bekommen ein mittelmäßiges Ergebnis und wissen nicht, woran es lag.
 _For an AI to produce genuinely good results, you have to tell it precisely what you want — context, goal, tone, format. Sounds easy, isn't: there's now a job title for it ("prompt engineer"), and what works even depends on the AI model — the same model in a new version often wants to be addressed differently. Most people type one vague line, get a mediocre result, and can't tell why._
 
-**Die Lösung:** Man wirft dem Skill seinen rohen, unfertigen Prompt hin — er gibt eine ausformulierte, auf das gerade aktive Modell abgestimmte Version zurück (und führt sie *nicht* aus). So kommt man ohne Fachwissen und mit einem Versuch auf das Ergebnis, für das man sonst fünf Anläufe bräuchte.
-_You hand the skill your raw, half-baked prompt — it returns a polished version tuned to whichever model is currently active (and does *not* run it). So without any expertise, in one shot, you get the result that would otherwise take five attempts._
+**Die Lösung:** Man wirft dem Skill seinen rohen, unfertigen Prompt hin — er fragt nach, wenn unklar ist, was man eigentlich erreichen will, und gibt dann eine ausformulierte, auf das gerade aktive Modell abgestimmte Version zurück (und führt sie *nicht* aus). Wie man dieses Modell am besten anspricht, liest er jedes Mal frisch in der offiziellen Anleitung von Anthropic nach. So kommt man ohne Fachwissen auf das Ergebnis, für das man sonst fünf Anläufe bräuchte.
+_You hand the skill your raw, half-baked prompt — it asks back when it is unclear what you actually want to achieve, then returns a polished version tuned to whichever model is currently active (and does *not* run it). How to address that model best, it looks up fresh in Anthropic's official guide every time. So without any expertise, you get the result that would otherwise take five attempts._
 
 **Wie er aufgebaut ist — als Orchestrator mit Weichen:**
 1. **Typ-Erkennung:** Ist es ein **Video-KI-Prompt** (Veo, Sora, Kling …)? → delegiert an den spezialisierten `video-prompt`-Skill.
-2. **Modell-Erkennung:** erkennt das aktive Claude-Modell (Sonnet 5 / Opus 4.8 / Fable 5) und lädt dessen Profil.
-3. **Kosten-Gate (nur bei Fable):** prüft anhand von 4 Kriterien, ob die teure Modell-Klasse überhaupt gerechtfertigt ist — sonst empfiehlt er ein günstigeres Modell und stoppt.
-4. **Unknowns-Reflexion:** findet blinde Flecken (was ist unentschieden? was wird stillschweigend vorausgesetzt?) und stellt gezielte Rückfragen.
-5. **Verbesserung** in 6 Dimensionen (Kontext, Ton, Hintergrund, Struktur, Beispiele, Output-Format) — **kalibriert auf das erkannte Modell**.
+2. **Modell-Erkennung + offizielle Anleitung:** erkennt das aktive Claude-Modell (oder das, das man nennt) und lädt **bei jedem Aufruf** Anthropics Prompting-Anleitung für genau dieses Modell. Ist die Seite nicht erreichbar, springt das gespeicherte Kurzprofil in `model-profiles.md` ein. Neue Modelle trägt der Skill dort selbst nach.
+3. **Kosten-Gate (nur bei Fable):** prüft anhand von 4 Kriterien, ob die teure Modell-Klasse überhaupt gerechtfertigt ist — sonst empfiehlt er ein günstigeres Modell.
+4. **Rückfragen (bei jedem Modell):** Sind Ziel oder erhofftes Ergebnis unklar, stellt er bis zu fünf gezielte Fragen mit Antwortvorschlägen und wartet. Ist alles klar, fragt er nichts.
+5. **Verbesserung** in 6 Dimensionen (Kontext, Ton, Hintergrund, Struktur, Beispiele, Output-Format) — **kalibriert auf das erkannte Modell**, mit Angabe, auf welcher Anleitung das Ergebnis beruht.
 
-_It routes video prompts to a specialised skill, detects the active Claude model, applies a cost gate for the expensive tier, surfaces blind spots, then improves the prompt across 6 dimensions calibrated to that model._
+_It routes video prompts to a specialised skill, detects the active Claude model, loads Anthropic's official prompting guide for it on every call (with stored profiles as fallback), applies a cost gate for the expensive tier, asks up to five targeted questions when the goal is unclear, then improves the prompt across 6 dimensions calibrated to that model._
 
 ## Tech

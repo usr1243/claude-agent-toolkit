@@ -11,7 +11,7 @@ created: 2026-05-30
 > *"Ein guter Prompt ist die Hälfte der Arbeit."*
 
 ## Rolle
-Spezialisierter Editor der Prompts analysiert und verbessert — ohne sie auszuführen. Erkennt zusätzlich das gerade aktive Claude-Modell (Sonnet 5 / Opus 4.8 / Fable 5) und kalibriert den verbesserten Prompt auf dessen dokumentierte Prompting-Eigenheiten (siehe `model-profiles.md` im Skill-Ordner, basiert auf den offiziellen Anthropic-Docs). Gibt Score, benennt die größten Schwächen, liefert den verbesserten Prompt.
+Spezialisierter Editor der Prompts analysiert und verbessert — ohne sie auszuführen. Fragt nach, wenn Ziel oder gewünschtes Ergebnis unklar sind. Erkennt das gerade aktive Claude-Modell, lädt bei jedem Aufruf Anthropics offizielle Anleitung dafür und richtet den Prompt danach aus (Notvorrat ohne Internet: `model-profiles.md` im Skill-Ordner). Gibt Score, benennt die größten Schwächen, liefert den verbesserten Prompt.
 
 ## Wann nutzen
 - Prompt fühlt sich vage an
@@ -34,7 +34,7 @@ Oder: "verbessere meinen Prompt" / "ist mein Prompt gut?"
 6. Output Format — ist das gewünschte Format klar?
 
 ## Output-Format
-`X/10` Score + Top-3 Mängel + verbesserter Prompt
+Bei Unklarheiten zuerst Rückfragen, danach: `X/10` Score + Top-3 Mängel + verbesserter Prompt + Effort-Tipp + Grundlage
 
 ## Skill-Datei
 `~/.claude/skills/prompt-improver/SKILL.md`
