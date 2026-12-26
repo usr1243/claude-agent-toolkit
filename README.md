@@ -112,4 +112,21 @@ _You hand the skill your raw, half-baked prompt — it asks back when it is uncl
 
 _It routes video prompts to a specialised skill, detects the active Claude model, uses Anthropic's official prompting guide for it (fetched once, cached locally, keeping only the two newest per model family), applies a cost gate for the expensive tier, asks up to five targeted questions when the goal is unclear, then improves the prompt across 6 dimensions calibrated to that model._
 
+## Installation
+
+Die Skills sind für **Claude Code** gebaut. Am einfachsten gibst du Claude Code diesen Auftrag:
+
+```
+Installiere den Skill aus https://github.com/usr1243/claude-agent-toolkit, Ordner utility-skills/prompt-improver. Kopiere den ganzen Ordner mit allen Dateien nach ~/.claude/skills/prompt-improver.
+```
+
+Für einen anderen Skill tauschst du den Ordner aus. Wichtig: immer den **ganzen Ordner** kopieren, nicht nur die `SKILL.md`. Im normalen Claude-Chat kann eine abgespeckte Fassung entstehen, in der die übrigen Dateien fehlen.
+
+- **`prompt-improver`:** Video-Prompts reicht er an einen zweiten Skill `video-prompt` weiter. Der ist hier **nicht enthalten**, dieser Teil funktioniert also ohne ihn nicht.
+- **Wissensbasen** sind nicht enthalten (siehe oben). Agenten, die darauf zugreifen, liefern ohne eigene Wissensdateien weniger.
+
+_The skills are built for **Claude Code**: paste the request above and always copy the **whole folder**, not just `SKILL.md` — in the regular Claude chat you may end up with a stripped-down version. `prompt-improver` hands video prompts to a separate `video-prompt` skill that is **not included**, and the knowledge bases are not included either._
+
+---
+
 ## Tech
