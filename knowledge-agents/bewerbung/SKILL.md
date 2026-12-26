@@ -251,8 +251,8 @@ Niemals direkt losschreiben. Erst ein kompaktes Recherche-Briefing erstellen, da
    > *„Soll ich auch einen E-Mail-Entwurf für die Bewerbung erstellen?"*
 
    **Wenn Ja:**
-   a) Prüfe ob Gmail MCP verbunden ist, indem du `mcp__ffe68ee8-4723-48fb-b5d7-966d130af9df__list_labels` aufrufst:
-      - **Kein Fehler → Gmail verbunden:** Erstelle den Entwurf direkt mit `mcp__ffe68ee8-4723-48fb-b5d7-966d130af9df__create_draft`:
+   a) Prüfe ob Gmail MCP verbunden ist, indem du `mcp__gmail__list_labels` aufrufst:
+      - **Kein Fehler → Gmail verbunden:** Erstelle den Entwurf direkt mit `mcp__gmail__create_draft`:
         - `to`: E-Mail-Adresse der Firma (aus Inserat, falls vorhanden — sonst beim User erfragen)
         - `subject`: „Bewerbung als <Stelle> — <Vorname Nachname>" (oder wie im Inserat verlangt)
         - `body`: professionelle Bewerbungs-E-Mail:

@@ -6,7 +6,7 @@
   "trigger": "/bewerbung",
   "markt": "Schweiz",
   "sprachen": ["Deutsch", "Englisch"],
-  "datenablage": "Claude-Brain/agents (skills)/bewerbung/profil/",
+  "datenablage": "<dein-ordner>/bewerbung/profil/",
   "topics": [
     "bewerbung", "jobsuche", "stelle", "cv", "lebenslauf",
     "anschreiben", "motivationsschreiben", "jobs.ch", "schweiz",

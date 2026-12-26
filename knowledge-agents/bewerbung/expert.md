@@ -38,7 +38,7 @@ oder „suche mir Jobs als …", „schreib mir eine Bewerbung für …".
 - Kein Auto-Absenden — Vorbereitung, finaler Klick beim User
 
 ## Datenablage
-- Profil & Tracker: `Claude-Brain/agents (skills)/bewerbung/profil/`
+- Profil & Tracker: `<dein-ordner>/bewerbung/profil/`
 - Generierte Dokumente: `.../bewerbung/dokumente/`
 
 ## Skill-Datei
