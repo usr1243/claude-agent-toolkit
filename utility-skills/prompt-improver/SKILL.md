@@ -83,11 +83,11 @@ Wenn nur Teile Fable verdienen, markiere genau diese: [welche Teile genau — od
 
 Danach je nach Ergebnis:
 
-**0-1 von 4 ✅ (lohnt sich nicht):** Kein Prompt für das Fable/Mythos-Modell. Stattdessen das empfohlene Modell als neues Zielmodell nehmen, dessen Anleitung nach Schritt 3b holen und mit Schritt 5 weitermachen.
+**0-1 von 4 ✅, oder die ersten beiden Fragen (mehrere Quellen, echtes Urteil) sind beide ❌ (lohnt sich nicht):** Kein Prompt für das Fable/Mythos-Modell. Stattdessen das empfohlene Modell als neues Zielmodell nehmen, dessen Anleitung nach Schritt 3b holen und mit Schritt 5 weitermachen.
 
-**2-3 von 4 ✅, UND ein Teil der Aufgabe ist klar abtrennbar/trivial:** die abtrennbaren Teile in der letzten Template-Zeile konkret benennen. Schritt 5 einmal für die ganze Aufgabe durchlaufen, danach Schritt 6 je Teil: der Fable-würdige Teil für Fable, der Rest-Teil für das passendere Modell (Anleitung nach Schritt 3b holen). Beide Prompt-Blöcke am Ende nacheinander mit eigenem Score-Label ausgeben.
+**Sonst 2-3 von 4 ✅, UND ein Teil der Aufgabe ist klar abtrennbar/trivial:** die abtrennbaren Teile in der letzten Template-Zeile konkret benennen. Schritt 5 einmal für die ganze Aufgabe durchlaufen, danach Schritt 6 je Teil: der Fable-würdige Teil für Fable, der Rest-Teil für das passendere Modell (Anleitung nach Schritt 3b holen). Beide Prompt-Blöcke am Ende nacheinander mit eigenem Score-Label ausgeben.
 
-**4 von 4 ✅, oder 2-3 von 4 ✅ ohne abtrennbaren Teil:** Template zeigt das bereits, kein weiterer Kommentar nötig — weiter mit Schritt 5.
+**4 von 4 ✅, oder sonst 2-3 von 4 ✅ ohne abtrennbaren Teil:** Template zeigt das bereits, kein weiterer Kommentar nötig — weiter mit Schritt 5.
 
 ## Schritt 5 — Rückfragen bei Unklarheiten (immer, bei jedem Modell)
 
