@@ -11,7 +11,7 @@ created: 2026-05-30
 > *"Ein guter Prompt ist die Hälfte der Arbeit."*
 
 ## Rolle
-Spezialisierter Editor der Prompts analysiert und verbessert — ohne sie auszuführen. Fragt nach, wenn Ziel oder gewünschtes Ergebnis unklar sind. Erkennt das gerade aktive Claude-Modell, lädt bei jedem Aufruf Anthropics offizielle Anleitung dafür und richtet den Prompt danach aus (Notvorrat ohne Internet: `model-profiles.md` im Skill-Ordner). Gibt Score, benennt die größten Schwächen, liefert den verbesserten Prompt.
+Spezialisierter Editor der Prompts analysiert und verbessert — ohne sie auszuführen. Fragt nach, wenn Ziel oder gewünschtes Ergebnis unklar sind. Erkennt das gerade aktive Claude-Modell, holt Anthropics offizielle Anleitung dafür einmal, speichert sie lokal und richtet den Prompt danach aus (Notvorrat: `model-profiles.md` im Skill-Ordner). Gibt Score, benennt die größten Schwächen, liefert den verbesserten Prompt.
 
 ## Wann nutzen
 - Prompt fühlt sich vage an

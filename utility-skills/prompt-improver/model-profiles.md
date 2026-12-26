@@ -2,7 +2,7 @@
 
 **Stand: 2026-12-23** (Opus 5.6, Sonnet 5.6 und Haiku 5.5 ergänzt, Profile abgelöster Modelle gelöscht). Abgeglichen gegen die offiziellen Anthropic-Prompting-Guides (Quellen unten).
 
-Kurzfassung der offiziellen Anleitungen. Der Skill lädt bei jedem Aufruf zuerst die Originalseite (Schritt 3b in `SKILL.md`); dieses Profil gilt, wenn sie nicht erreichbar ist. Widersprechen sich beide, gilt die Originalseite.
+Notvorrat: Kurzfassung der offiziellen Anleitungen. Der Skill nutzt die lokal gespeicherte Originalanleitung (Schritt 3b in `SKILL.md`). Dieses Profil gilt nur, wenn es keine gibt und sie sich nicht laden lässt. Widersprechen sich beide, gilt das Original.
 
 ## Abgedeckte Modelle
 
@@ -15,7 +15,7 @@ Je Modellreihe steht hier nur das neueste Profil. Kommt ein neueres dazu, wird d
 | Fable 5.2 / Mythos 5.2 | `claude-fable-5-2` | ✅ aktuell (2026-12-07 ergänzt) | `prompting-claude-fable-5-2` |
 | Haiku 5.5 | `claude-haiku-5-5` | ✅ aktuell (2026-12-23 ergänzt) | `prompting-claude-haiku-5-5` |
 
-Fehlt das Zielmodell in dieser Tabelle: Schritt 3c in `SKILL.md` (Profil aus der Originalseite nachtragen).
+Fehlt das Zielmodell in dieser Tabelle: weiter mit Stufe 2 aus Schritt 3c in `SKILL.md`.
 
 ---
 
@@ -122,4 +122,4 @@ URL-Muster für neue Modelle: `https://platform.claude.com/docs/en/build-with-cl
 
 ### Feedback-Loop
 Beim Nachtragen eines neuen Modells das ältere Profil derselben Reihe löschen und noch gültige Punkte übernehmen.
-Diese Datei wird von Schritt 3c in `SKILL.md` automatisch erweitert, sobald ein Modell auftaucht, das hier fehlt. Zeigt sich in der Praxis, dass ein Punkt nicht mehr stimmt: direkt hier korrigieren und das Datum in der Kopfzeile aktualisieren.
+Der Skill ändert diese Datei nicht von selbst. Zeigt sich in der Praxis, dass ein Punkt nicht mehr stimmt: direkt hier korrigieren und das Datum in der Kopfzeile aktualisieren.

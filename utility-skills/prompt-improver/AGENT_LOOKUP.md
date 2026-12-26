@@ -16,7 +16,7 @@ Welche Dimension ist das größte Problem bei diesem Prompt?
 
 ## Agent Instructions
 1. Prompt lesen
-2. Zielmodell erkennen und dessen offizielle Anleitung laden
+2. Zielmodell erkennen und dessen offizielle Anleitung bereitstellen (`anleitung.sh`)
 3. Ziel oder gewünschtes Ergebnis unklar? Rückfragen stellen und auf Antwort warten
 4. Alle 6 Dimensionen bewerten
 5. Score + Top-3 Mängel ausgeben

@@ -2,7 +2,7 @@
   "name": "Prompt Improver",
   "slug": "prompt-improver",
   "type": "skill",
-  "description": "Verbessert Prompts in 6 Dimensionen, kalibriert auf das aktive Claude-Modell nach Anthropics offizieller Anleitung (jedes Mal live geladen), mit Rückfragen bei unklarem Ziel — gibt Score + verbesserten Prompt zurück, führt ihn NICHT aus",
+  "description": "Verbessert Prompts in 6 Dimensionen, kalibriert auf das aktive Claude-Modell nach Anthropics offizieller Anleitung (einmal geholt, dann lokal gespeichert), mit Rückfragen bei unklarem Ziel — gibt Score + verbesserten Prompt zurück, führt ihn NICHT aus",
   "trigger": "/prompt-improver",
   "topics": [
     "prompt", "instructions", "context", "clarity", "structure", "output-format"
