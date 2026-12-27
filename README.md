@@ -1,8 +1,8 @@
 # Claude Agent Toolkit
 
-Neun Arbeitsanleitungen für die KI Claude Code, die ich für mich gebaut habe und selbst benutze. Jede übernimmt eine bestimmte Aufgabe, zum Beispiel Fehler suchen oder ein grösseres Programm planen.
+Sechs Arbeitsanleitungen für die KI Claude Code, die ich für mich gebaut habe und selbst benutze. Jede übernimmt eine bestimmte Aufgabe, zum Beispiel Fehler suchen oder einen Prompt verbessern.
 
-_Nine sets of working instructions for the AI tool Claude Code. I built them for myself and use them. Each takes over a specific job, such as finding bugs or planning a larger program._
+_Six sets of working instructions for the AI tool Claude Code. I built them for myself and use them. Each takes over a specific job, such as finding bugs or improving a prompt._
 
 Eine solche Anleitung heisst „Skill“. Sie ist eine Textdatei, in der steht, wie die KI vorgehen soll, was sie prüfen muss und wo sie auf ein Ja warten soll. / Such a set of instructions is called a skill: a text file that says how the AI should proceed, what it has to check and where it must wait for a yes.
 
